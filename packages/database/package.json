@@ -1,0 +1,13 @@
+{
+  "name": "@orca-genesis/database",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@orca-genesis/domain": "0.1.0",
+    "@orca-genesis/shared": "0.1.0",
+    "better-sqlite3": "^11.9.1",
+    "drizzle-orm": "^0.41.0"
+  }
+}

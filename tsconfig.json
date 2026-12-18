@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "isolatedModules": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "paths": {
+      "@orca-genesis/shared": ["./packages/shared/src/index.ts"],
+      "@orca-genesis/domain": ["./packages/domain/src/index.ts"],
+      "@orca-genesis/database": ["./packages/database/src/index.ts"],
+      "@orca-genesis/genome": ["./packages/genome/src/index.ts"],
+      "@orca-genesis/sandbox": ["./packages/sandbox/src/index.ts"],
+      "@orca-genesis/runtime": ["./packages/runtime/src/index.ts"],
+      "@orca-genesis/observability": ["./packages/observability/src/index.ts"],
+      "@orca-genesis/evaluation": ["./packages/evaluation/src/index.ts"],
+      "@orca-genesis/orchestration": ["./packages/orchestration/src/index.ts"],
+      "@orca-genesis/evolution": ["./packages/evolution/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "apps/api/src/**/*.ts",
+    "scripts/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "artifacts",
+    "worktrees",
+    "apps/web"
+  ]
+}

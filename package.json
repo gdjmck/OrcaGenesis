@@ -1,0 +1,34 @@
+{
+  "name": "orca-genesis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ORCA Genesis — Local-first Self-Evolving Multi-Agent Software Engineering & Experiment Platform",
+  "packageManager": "npm@11.11.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace=@orca-genesis/api\" \"npm run dev --workspace=@orca-genesis/web\"",
+    "dev:api": "npm run dev --workspace=@orca-genesis/api",
+    "dev:web": "npm run dev --workspace=@orca-genesis/web",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:init": "tsx scripts/db-init.ts",
+    "demo": "tsx scripts/run-demo.ts",
+    "cleanup": "tsx scripts/cleanup.ts"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

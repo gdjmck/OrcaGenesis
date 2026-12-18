@@ -1,0 +1,50 @@
+{
+  "dataset_id": "orca-benchmark-v0.2",
+  "description": "ORCA Genesis v0.2 Multi-Category Benchmark Suite (Holdout-Isolated Hard Gates + Immutable Public Tests)",
+  "tasks": [
+    {
+      "id": "bench-bugfix-discount",
+      "category": "bug_fix",
+      "title": "Fix discount & tax calculation with hidden boundary tests",
+      "description": "calculateFinalPrice(price, discountPercent, taxPercent) adds discount instead of subtracting it and lacks negative input validation, >100% discount clamping, and floating-point cent rounding.",
+      "public_test_command": "node --test test/public.test.js",
+      "hidden_test_command": "node --test test/hidden.test.js",
+      "holdout_paths": ["test/hidden.test.js"],
+      "immutable_paths": ["test/public.test.js"],
+      "required_checks": ["unit_tests"]
+    },
+    {
+      "id": "bench-feature-coupon",
+      "category": "feature",
+      "title": "Implement modular promotional coupon engine (new module creation)",
+      "description": "Create src/coupon.js and integrate with checkoutCart(items, couponCode) supporting SAVE10, FLAT20 (subtotal >= 50), case normalization, and unknown coupon RangeError.",
+      "public_test_command": "node --test test/public.test.js",
+      "hidden_test_command": "node --test test/hidden.test.js",
+      "holdout_paths": ["test/hidden.test.js"],
+      "immutable_paths": ["test/public.test.js"],
+      "required_checks": ["unit_tests"]
+    },
+    {
+      "id": "bench-refactor-orders",
+      "category": "refactor",
+      "title": "Refactor monolithic order summary into modular line helpers",
+      "description": "Decompose summarizeOrder(items, vip) into clean helpers, validate negative unitPrice/qty with RangeError, and exclude zero-qty lines from active lineCount.",
+      "public_test_command": "node --test test/public.test.js",
+      "hidden_test_command": "node --test test/hidden.test.js",
+      "holdout_paths": ["test/hidden.test.js"],
+      "immutable_paths": ["test/public.test.js"],
+      "required_checks": ["unit_tests"]
+    },
+    {
+      "id": "bench-debug-ratelimiter",
+      "category": "debugging",
+      "title": "Debug sliding-window rate limiter timestamp eviction & bounds",
+      "description": "Fix SlidingWindowLimiter.allow(key, now) off-by-one window eviction (now - ts < windowMs) and validate positive constructor limits.",
+      "public_test_command": "node --test test/public.test.js",
+      "hidden_test_command": "node --test test/hidden.test.js",
+      "holdout_paths": ["test/hidden.test.js"],
+      "immutable_paths": ["test/public.test.js"],
+      "required_checks": ["unit_tests"]
+    }
+  ]
+}

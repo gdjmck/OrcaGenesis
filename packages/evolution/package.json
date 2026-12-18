@@ -1,0 +1,14 @@
+{
+  "name": "@orca-genesis/evolution",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@orca-genesis/database": "0.1.0",
+    "@orca-genesis/domain": "0.1.0",
+    "@orca-genesis/genome": "0.1.0",
+    "@orca-genesis/orchestration": "0.1.0",
+    "@orca-genesis/shared": "0.1.0"
+  }
+}

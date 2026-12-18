@@ -1,0 +1,17 @@
+{
+  "name": "@orca-genesis/orchestration",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@orca-genesis/database": "0.1.0",
+    "@orca-genesis/domain": "0.1.0",
+    "@orca-genesis/evaluation": "0.1.0",
+    "@orca-genesis/genome": "0.1.0",
+    "@orca-genesis/observability": "0.1.0",
+    "@orca-genesis/runtime": "0.1.0",
+    "@orca-genesis/sandbox": "0.1.0",
+    "@orca-genesis/shared": "0.1.0"
+  }
+}
